@@ -1,0 +1,38 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Dependencies
+/vendor/
+/node_modules/
+composer.lock
+package-lock.json
+
+# IDE & OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs & cache
+/logs/
+*.log
+/cache/
+/tmp/
+
+# Build & coverage
+/coverage/
+/dist/
+/build/
+
+# Database dumps (never commit real data)
+*.sql.gz
+*.dump
+database/*.sql.bak
+
+# PWA generated
+sw.js.map
