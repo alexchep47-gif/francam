@@ -1,3 +1,134 @@
-/* francam - CSS principal (mobile-first, enfants) */
+/* ============================================
+   francam — CSS de base (mobile-first)
+   Phase design complète viendra plus tard
+   ============================================ */
 
-/* Variables à définir dans le DESIGN.md (Phase 3) */
+:root {
+    --couleur-principale: #1a73e8;
+    --couleur-fond: #f8f9fa;
+    --couleur-texte: #202124;
+    --couleur-erreur: #d93025;
+    --couleur-succes: #188038;
+    --rayon: 12px;
+    --ombre: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--couleur-fond);
+    color: var(--couleur-texte);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* ---------- Page inscription ---------- */
+.page-inscription {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+}
+
+.page-inscription h1 {
+    font-size: 1.75rem;
+    margin: 0 0 0.5rem;
+    text-align: center;
+}
+
+.sous-titre {
+    text-align: center;
+    color: #5f6368;
+    margin-bottom: 2rem;
+}
+
+/* ---------- Formulaire ---------- */
+.form-inscription {
+    background: #fff;
+    padding: 1.75rem;
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+}
+
+.champ {
+    margin-bottom: 1.25rem;
+}
+
+.champ label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+}
+
+.optionnel {
+    font-weight: 400;
+    color: #80868b;
+    font-size: 0.85rem;
+}
+
+.champ input,
+.champ select {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    font-size: 1.05rem;
+    border: 2px solid #dadce0;
+    border-radius: 10px;
+    background: #fff;
+    transition: border-color 0.15s;
+}
+
+.champ input:focus,
+.champ select:focus {
+    outline: none;
+    border-color: var(--couleur-principale);
+}
+
+/* Gros bouton (Fitts) */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.1s, background 0.15s;
+}
+
+.btn-primary {
+    background: var(--couleur-principale);
+    color: #fff;
+    margin-top: 0.5rem;
+}
+
+.btn-primary:active {
+    transform: scale(0.97);
+}
+
+/* Messages */
+.message {
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+}
+
+.message-erreur {
+    background: #fce8e6;
+    color: var(--couleur-erreur);
+    border: 1px solid #f5c6cb;
+}
+
+.info-securite {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #80868b;
+    margin-top: 1.5rem;
+}
