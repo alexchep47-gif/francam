@@ -1,6 +1,6 @@
 /* ============================================
-   francam — CSS de base (mobile-first)
-   Phase design complète viendra plus tard
+   francam - CSS de base (mobile-first)
+   Phase design complete viendra plus tard
    ============================================ */
 
 :root {
@@ -131,4 +131,110 @@ body {
     font-size: 0.85rem;
     color: #80868b;
     margin-top: 1.5rem;
+}
+
+/* ---------- Page exercices ---------- */
+.page-exercices {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3rem;
+}
+
+.entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.bonjour {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.classe-badge {
+    background: var(--couleur-principale);
+    color: #fff;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.page-exercices h1 {
+    font-size: 1.5rem;
+    margin: 0 0 1.5rem;
+}
+
+.matiere-bloc {
+    margin-bottom: 1.75rem;
+}
+
+.matiere-bloc h2 {
+    font-size: 1.05rem;
+    color: #5f6368;
+    margin: 0 0 0.75rem;
+    font-weight: 600;
+}
+
+.liste-exercices {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.carte-exercice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: #fff;
+    padding: 1rem 1.15rem;
+    border-radius: 12px;
+    box-shadow: var(--ombre);
+    text-decoration: none;
+    color: var(--couleur-texte);
+    font-weight: 500;
+    transition: transform 0.12s, box-shadow 0.12s;
+    min-height: 56px; /* Bigger Hit Area */
+}
+
+.carte-exercice:active {
+    transform: scale(0.98);
+}
+
+.carte-exercice .titre {
+    flex: 1;
+    font-size: 1.05rem;
+}
+
+.badge-epreuve {
+    background: #fef7e0;
+    color: #b06000;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.vide {
+    text-align: center;
+    color: #5f6368;
+    padding: 2rem 1rem;
+}
+
+.deconnexion {
+    text-align: center;
+    margin-top: 2.5rem;
+}
+
+.deconnexion a {
+    color: #5f6368;
+    font-size: 0.9rem;
 }
