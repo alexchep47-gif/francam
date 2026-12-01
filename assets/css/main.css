@@ -201,7 +201,7 @@ body {
     color: var(--couleur-texte);
     font-weight: 500;
     transition: transform 0.12s, box-shadow 0.12s;
-    min-height: 56px; /* Bigger Hit Area */
+    min-height: 56px;
 }
 
 .carte-exercice:active {
@@ -237,4 +237,135 @@ body {
 .deconnexion a {
     color: #5f6368;
     font-size: 0.9rem;
+}
+
+/* ---------- Page exercice (moteur) ---------- */
+.page-exercice {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 3rem;
+}
+
+.entete-exercice {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.retour {
+    color: #5f6368;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.progression {
+    font-weight: 600;
+    color: var(--couleur-principale);
+}
+
+.titre-exercice {
+    font-size: 1.35rem;
+    margin: 0 0 0.25rem;
+}
+
+.matiere {
+    color: #5f6368;
+    margin: 0 0 1.5rem;
+    font-size: 0.95rem;
+}
+
+.enonce {
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    line-height: 1.45;
+}
+
+.options-qcm {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+}
+
+.option-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: #fff;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    box-shadow: var(--ombre);
+    cursor: pointer;
+    min-height: 52px;
+}
+
+.option-label input {
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: var(--couleur-principale);
+}
+
+.input-reponse {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    font-size: 1.05rem;
+    border: 2px solid #dadce0;
+    border-radius: 10px;
+    margin-bottom: 1.25rem;
+}
+
+.message-succes {
+    background: #e6f4ea;
+    color: var(--couleur-succes);
+    border: 1px solid #a8dab5;
+}
+
+.fin-exercice {
+    text-align: center;
+    padding: 1.5rem 0;
+}
+
+.score-final {
+    font-size: 1.25rem;
+    margin: 1rem 0 1.5rem;
+}
+
+.choix-mode {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: #5f6368;
+}
+
+.choix-mode a {
+    color: #5f6368;
+    text-decoration: none;
+}
+
+.choix-mode a.actif {
+    color: var(--couleur-principale);
+    font-weight: 600;
+}
+
+.details-correction {
+    text-align: left;
+    margin: 1.5rem 0;
+}
+
+.detail-item {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+    box-shadow: var(--ombre);
+}
+
+.detail-item.juste {
+    border-left: 4px solid var(--couleur-succes);
+}
+
+.detail-item.faux {
+    border-left: 4px solid var(--couleur-erreur);
 }
