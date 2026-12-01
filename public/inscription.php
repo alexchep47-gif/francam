@@ -9,25 +9,15 @@ declare(strict_types=1);
 require dirname(__DIR__) . '/config/bootstrap.php';
 
 use Francam\Models\Eleve;
-use Francam\Models\Database;
+use Francam\Services\SessionEleve;
 
 // -------------------------------------------------
-// Session sécurisée
+// Session sécurisée via le service
 // -------------------------------------------------
-if (session_status() === PHP_SESSION_NONE) {
-    session_name('francam_session');
-    session_set_cookie_params([
-        'lifetime' => 7200,
-        'path'     => '/',
-        'secure'   => false, // true en production HTTPS
-        'httponly' => true,
-        'samesite' => 'Strict',
-    ]);
-    session_start();
-}
+SessionEleve::demarrer();
 
 // Si l'élève a déjà choisi sa classe → redirection
-if (!empty($_SESSION['eleve_id']) && !empty($_SESSION['eleve_classe'])) {
+if (SessionEleve::estConnecte()) {
     header('Location: /exercices.php');
     exit;
 }
@@ -58,12 +48,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $eleve = new Eleve($prenom, $classe, $age);
             $eleve->creer();
 
-            // Session
-            $_SESSION['eleve_id']     = $eleve->getId();
-            $_SESSION['eleve_prenom'] = $eleve->getPrenom();
-            $_SESSION['eleve_classe'] = $eleve->getClasse();
-
-            $succes = true;
+            // Connexion sécurisée via le service
+            SessionEleve::connecter(
+                $eleve->getId(),
+                $eleve->getPrenom(),
+                $eleve->getClasse()
+            );
 
             // Redirection après succès
             header('Location: /exercices.php');
