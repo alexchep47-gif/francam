@@ -13,25 +13,20 @@ require dirname(__DIR__) . '/config/bootstrap.php';
 use Francam\Services\SessionEleve;
 use Francam\Models\Exercice;
 
-// -------------------------------------------------
-// Garde d'accès obligatoire
-// -------------------------------------------------
 SessionEleve::exigerConnexion();
 
 $prenom = SessionEleve::getPrenom();
 $classe = SessionEleve::getClasse();
 
-// Récupération des exercices de SA classe uniquement
 $exercices = [];
 $erreur    = null;
 
 try {
     $exercices = Exercice::getParClasse($classe);
 } catch (Throwable $e) {
-    $erreur = 'Impossible de charger les exercices pour le moment.';
+    $erreur = 'Les exercices ne s\'affichent pas. Réessaie dans un moment.';
 }
 
-// Groupement par matière pour l'affichage
 $parMatiere = [];
 foreach ($exercices as $ex) {
     $matiere = $ex->getMatiere();
@@ -63,7 +58,7 @@ foreach ($exercices as $ex) {
                 <?= htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') ?>
             </div>
         <?php elseif (empty($parMatiere)): ?>
-            <p class="vide">Aucun exercice disponible pour ta classe pour le moment.</p>
+            <p class="vide">Il n\'y a pas encore d\'exercices pour ta classe. Reviens bientôt !</p>
         <?php else: ?>
             <?php foreach ($parMatiere as $matiere => $liste): ?>
                 <section class="matiere-bloc">
@@ -85,7 +80,7 @@ foreach ($exercices as $ex) {
         <?php endif; ?>
 
         <p class="deconnexion">
-            <a href="/deconnexion.php">Changer d’élève</a>
+            <a href="/deconnexion.php">Ce n\'est pas moi</a>
         </p>
     </main>
 </body>
