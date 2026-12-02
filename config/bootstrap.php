@@ -1,12 +1,10 @@
 <?php
 /**
  * Bootstrap minimal — francam
- * Charge l'autoloader simple et la configuration de base
  */
 
 declare(strict_types=1);
 
-// Autoloader simple pour le namespace Francam\
 spl_autoload_register(function (string $class): void {
     $prefix = 'Francam\\';
     $baseDir = dirname(__DIR__) . '/src/';
@@ -23,12 +21,18 @@ spl_autoload_register(function (string $class): void {
     }
 });
 
-// Timezone
 date_default_timezone_set('Africa/Douala');
 
-// En-têtes de sécurité de base (à renforcer plus tard)
 if (!headers_sent()) {
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: DENY');
+    header('X-XSS-Protection: 0');
     header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
+    header(
+        "Content-Security-Policy: default-src 'self'; " .
+        "script-src 'self'; style-src 'self' 'unsafe-inline'; " .
+        "img-src 'self' data:; font-src 'self'; connect-src 'self'; " .
+        "frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    );
 }
