@@ -11,12 +11,8 @@ require dirname(__DIR__) . '/config/bootstrap.php';
 use Francam\Models\Eleve;
 use Francam\Services\SessionEleve;
 
-// -------------------------------------------------
-// Session sécurisée via le service
-// -------------------------------------------------
 SessionEleve::demarrer();
 
-// Si l'élève a déjà choisi sa classe → redirection
 if (SessionEleve::estConnecte()) {
     header('Location: /exercices.php');
     exit;
@@ -28,15 +24,11 @@ $prenom  = '';
 $classe  = '';
 $age     = '';
 
-// -------------------------------------------------
-// Traitement POST
-// -------------------------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    // Protection CSRF simple
     if (empty($_POST['csrf_token']) || empty($_SESSION['csrf_token']) ||
         !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
-        $erreurs[] = 'Session invalide. Recharge la page.';
+        $erreurs[] = 'Il y a un petit problème. Recharge la page et réessaie.';
     } else {
         $prenom = trim($_POST['prenom'] ?? '');
         $classe = trim($_POST['classe'] ?? '');
@@ -48,27 +40,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $eleve = new Eleve($prenom, $classe, $age);
             $eleve->creer();
 
-            // Connexion sécurisée via le service
             SessionEleve::connecter(
                 $eleve->getId(),
                 $eleve->getPrenom(),
                 $eleve->getClasse()
             );
 
-            // Redirection après succès
             header('Location: /exercices.php');
             exit;
 
         } catch (InvalidArgumentException $e) {
             $erreurs[] = $e->getMessage();
         } catch (Throwable $e) {
-            // En production on log, on ne montre pas le détail
-            $erreurs[] = 'Une erreur est survenue. Réessaie.';
+            $erreurs[] = 'Oups, ça n\'a pas marché. Réessaie.';
         }
     }
 }
 
-// Génération token CSRF
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
